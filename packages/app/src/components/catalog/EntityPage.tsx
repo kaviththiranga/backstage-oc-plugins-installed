@@ -5,6 +5,16 @@ import {
   ResourceDefinitionTab,
 } from '@openchoreo/backstage-plugin';
 import {
+  ObservabilityMetrics,
+  ObservabilityAlerts,
+  ObservabilityRuntimeLogs,
+  ObservabilityProjectRuntimeLogs,
+  ObservabilityTraces,
+  ObservabilityProjectIncidents,
+  ObservabilityRCA,
+  ObservabilityCostAnalysis,
+} from '@openchoreo/backstage-plugin-openchoreo-observability';
+import {
   EntityApiDefinitionCard,
   EntityConsumedApisCard,
   EntityConsumingComponentsCard,
@@ -198,6 +208,15 @@ const serviceEntityPage = (
     <EntityLayout.Route path="/environments" title="Deploy">
       <Environments />
     </EntityLayout.Route>
+    <EntityLayout.Route path="/runtime-logs" title="Logs">
+      <ObservabilityRuntimeLogs />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/metrics" title="Metrics">
+      <ObservabilityMetrics />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/alerts" title="Alerts">
+      <ObservabilityAlerts />
+    </EntityLayout.Route>
   </EntityLayout>
 );
 
@@ -258,6 +277,15 @@ const defaultEntityPage = (
     </EntityLayout.Route>
     <EntityLayout.Route path="/environments" title="Deploy">
       <Environments />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/runtime-logs" title="Logs">
+      <ObservabilityRuntimeLogs />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/metrics" title="Metrics">
+      <ObservabilityMetrics />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/alerts" title="Alerts">
+      <ObservabilityAlerts />
     </EntityLayout.Route>
   </EntityLayout>
 );
@@ -397,6 +425,21 @@ const systemPage = (
     </EntityLayout.Route>
     <EntityLayout.Route path="/cell" title="Cell">
       <CellDiagram />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/logs" title="Logs">
+      <ObservabilityProjectRuntimeLogs />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/traces" title="Traces">
+      <ObservabilityTraces />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/incidents" title="Incidents">
+      <ObservabilityProjectIncidents />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/rca-reports" title="RCA Reports">
+      <ObservabilityRCA />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/cost-analysis" title="Cost Analysis">
+      <ObservabilityCostAnalysis />
     </EntityLayout.Route>
   </EntityLayout>
 );

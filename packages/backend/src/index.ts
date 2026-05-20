@@ -93,4 +93,9 @@ backend.add(import('@backstage/plugin-search-backend-module-techdocs'));
 // kubernetes plugin
 backend.add(import('@backstage/plugin-kubernetes-backend'));
 
+// openchoreo observability (§5)
+backend.add(
+  import('@openchoreo/backstage-plugin-openchoreo-observability-backend'),
+);
+
 backend.start();

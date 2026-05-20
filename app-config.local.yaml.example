@@ -26,6 +26,8 @@ openchoreo:
       enabled: true
     authz:
       enabled: true
+    observability:
+      enabled: true
 
   defaultOwner: openchoreo-users
   schedule:
