@@ -28,6 +28,8 @@ openchoreo:
       enabled: true
     observability:
       enabled: true
+    workflows:
+      enabled: true
 
   defaultOwner: openchoreo-users
   schedule:

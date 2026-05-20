@@ -38,6 +38,7 @@ import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/
 import { configApiRef, useApi } from '@backstage/core-plugin-api';
 import { choreoPlugin } from '@openchoreo/backstage-plugin';
 import { openchoreoObservabilityPlugin } from '@openchoreo/backstage-plugin-openchoreo-observability';
+import { openchoreoCiPlugin } from '@openchoreo/backstage-plugin-openchoreo-ci';
 import { openChoreoAuthApiRef } from './apis/authRefs';
 
 function DynamicSignInPage(props: any) {
@@ -64,7 +65,7 @@ function DynamicSignInPage(props: any) {
 
 const app = createApp({
   apis,
-  plugins: [choreoPlugin, openchoreoObservabilityPlugin],
+  plugins: [choreoPlugin, openchoreoObservabilityPlugin, openchoreoCiPlugin],
   bindRoutes({ bind }) {
     bind(catalogPlugin.externalRoutes, {
       createComponent: scaffolderPlugin.routes.root,

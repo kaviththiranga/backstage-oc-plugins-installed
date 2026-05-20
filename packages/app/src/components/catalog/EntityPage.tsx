@@ -14,6 +14,7 @@ import {
   ObservabilityRCA,
   ObservabilityCostAnalysis,
 } from '@openchoreo/backstage-plugin-openchoreo-observability';
+import { Workflows } from '@openchoreo/backstage-plugin-openchoreo-ci';
 import {
   EntityApiDefinitionCard,
   EntityConsumedApisCard,
@@ -217,6 +218,9 @@ const serviceEntityPage = (
     <EntityLayout.Route path="/alerts" title="Alerts">
       <ObservabilityAlerts />
     </EntityLayout.Route>
+    <EntityLayout.Route path="/workflows" title="Build">
+      <Workflows />
+    </EntityLayout.Route>
   </EntityLayout>
 );
 
@@ -286,6 +290,9 @@ const defaultEntityPage = (
     </EntityLayout.Route>
     <EntityLayout.Route path="/alerts" title="Alerts">
       <ObservabilityAlerts />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/workflows" title="Build">
+      <Workflows />
     </EntityLayout.Route>
   </EntityLayout>
 );

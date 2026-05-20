@@ -98,4 +98,7 @@ backend.add(
   import('@openchoreo/backstage-plugin-openchoreo-observability-backend'),
 );
 
+// openchoreo ci/build (§6)
+backend.add(import('@openchoreo/backstage-plugin-openchoreo-ci-backend'));
+
 backend.start();
