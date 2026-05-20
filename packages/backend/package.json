@@ -46,6 +46,7 @@
     "@openchoreo/backstage-plugin-common": "^1.1.0",
     "@openchoreo/backstage-plugin-openchoreo-ci-backend": "^1.1.0",
     "@openchoreo/backstage-plugin-openchoreo-observability-backend": "^1.1.0",
+    "@openchoreo/backstage-plugin-openchoreo-workflows-backend": "^1.1.0",
     "@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy": "^1.1.0",
     "@openchoreo/backstage-plugin-scaffolder-backend-module": "^1.1.0",
     "@openchoreo/openchoreo-auth": "^1.1.0",

@@ -101,4 +101,9 @@ backend.add(
 // openchoreo ci/build (§6)
 backend.add(import('@openchoreo/backstage-plugin-openchoreo-ci-backend'));
 
+// openchoreo standalone workflows (§7)
+backend.add(
+  import('@openchoreo/backstage-plugin-openchoreo-workflows-backend'),
+);
+
 backend.start();

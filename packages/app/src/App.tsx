@@ -39,6 +39,10 @@ import { configApiRef, useApi } from '@backstage/core-plugin-api';
 import { choreoPlugin } from '@openchoreo/backstage-plugin';
 import { openchoreoObservabilityPlugin } from '@openchoreo/backstage-plugin-openchoreo-observability';
 import { openchoreoCiPlugin } from '@openchoreo/backstage-plugin-openchoreo-ci';
+import {
+  openchoreoWorkflowsPlugin,
+  GenericWorkflowsPage,
+} from '@openchoreo/backstage-plugin-openchoreo-workflows';
 import { openChoreoAuthApiRef } from './apis/authRefs';
 
 function DynamicSignInPage(props: any) {
@@ -65,7 +69,12 @@ function DynamicSignInPage(props: any) {
 
 const app = createApp({
   apis,
-  plugins: [choreoPlugin, openchoreoObservabilityPlugin, openchoreoCiPlugin],
+  plugins: [
+    choreoPlugin,
+    openchoreoObservabilityPlugin,
+    openchoreoCiPlugin,
+    openchoreoWorkflowsPlugin,
+  ],
   bindRoutes({ bind }) {
     bind(catalogPlugin.externalRoutes, {
       createComponent: scaffolderPlugin.routes.root,
@@ -122,6 +131,7 @@ const routes = (
     </Route>
     <Route path="/settings" element={<UserSettingsPage />} />
     <Route path="/catalog-graph" element={<CatalogGraphPage />} />
+    <Route path="/workflows" element={<GenericWorkflowsPage />} />
   </FlatRoutes>
 );
 
