@@ -35,11 +35,35 @@ import { AppRouter, FlatRoutes } from '@backstage/core-app-api';
 import { CatalogGraphPage } from '@backstage/plugin-catalog-graph';
 import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
-import { NotificationsPage } from '@backstage/plugin-notifications';
-import { SignalsDisplay } from '@backstage/plugin-signals';
+import { configApiRef, useApi } from '@backstage/core-plugin-api';
+import { choreoPlugin } from '@openchoreo/backstage-plugin';
+import { openChoreoAuthApiRef } from './apis/authRefs';
+
+function DynamicSignInPage(props: any) {
+  const configApi = useApi(configApiRef);
+  const authEnabled =
+    configApi.getOptionalBoolean('openchoreo.features.auth.enabled') ?? true;
+
+  if (!authEnabled) {
+    return <SignInPage {...props} auto providers={['guest']} />;
+  }
+
+  return (
+    <SignInPage
+      {...props}
+      provider={{
+        id: 'openchoreo-auth',
+        title: 'OpenChoreo',
+        message: 'Sign in using OpenChoreo',
+        apiRef: openChoreoAuthApiRef,
+      }}
+    />
+  );
+}
 
 const app = createApp({
   apis,
+  plugins: [choreoPlugin],
   bindRoutes({ bind }) {
     bind(catalogPlugin.externalRoutes, {
       createComponent: scaffolderPlugin.routes.root,
@@ -58,7 +82,7 @@ const app = createApp({
     });
   },
   components: {
-    SignInPage: props => <SignInPage {...props} auto providers={['guest']} />,
+    SignInPage: DynamicSignInPage,
   },
 });
 
@@ -96,7 +120,6 @@ const routes = (
     </Route>
     <Route path="/settings" element={<UserSettingsPage />} />
     <Route path="/catalog-graph" element={<CatalogGraphPage />} />
-    <Route path="/notifications" element={<NotificationsPage />} />
   </FlatRoutes>
 );
 
@@ -104,7 +127,6 @@ export default app.createRoot(
   <>
     <AlertDisplay />
     <OAuthRequestDialog />
-    <SignalsDisplay />
     <AppRouter>
       <Root>{routes}</Root>
     </AppRouter>

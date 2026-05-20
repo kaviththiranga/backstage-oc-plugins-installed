@@ -1,5 +1,10 @@
 import { Button, Grid } from '@material-ui/core';
 import {
+  Environments,
+  CellDiagram,
+  ResourceDefinitionTab,
+} from '@openchoreo/backstage-plugin';
+import {
   EntityApiDefinitionCard,
   EntityConsumedApisCard,
   EntityConsumingComponentsCard,
@@ -186,6 +191,13 @@ const serviceEntityPage = (
     <EntityLayout.Route path="/docs" title="Docs">
       {techdocsContent}
     </EntityLayout.Route>
+
+    <EntityLayout.Route path="/definition" title="Definition">
+      <ResourceDefinitionTab />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/environments" title="Deploy">
+      <Environments />
+    </EntityLayout.Route>
   </EntityLayout>
 );
 
@@ -239,6 +251,13 @@ const defaultEntityPage = (
 
     <EntityLayout.Route path="/docs" title="Docs">
       {techdocsContent}
+    </EntityLayout.Route>
+
+    <EntityLayout.Route path="/definition" title="Definition">
+      <ResourceDefinitionTab />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/environments" title="Deploy">
+      <Environments />
     </EntityLayout.Route>
   </EntityLayout>
 );
@@ -373,6 +392,12 @@ const systemPage = (
         unidirectional={false}
       />
     </EntityLayout.Route>
+    <EntityLayout.Route path="/definition" title="Definition">
+      <ResourceDefinitionTab />
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/cell" title="Cell">
+      <CellDiagram />
+    </EntityLayout.Route>
   </EntityLayout>
 );
 
@@ -391,6 +416,9 @@ const domainPage = (
           <EntityHasSystemsCard />
         </Grid>
       </Grid>
+    </EntityLayout.Route>
+    <EntityLayout.Route path="/definition" title="Definition">
+      <ResourceDefinitionTab />
     </EntityLayout.Route>
   </EntityLayout>
 );

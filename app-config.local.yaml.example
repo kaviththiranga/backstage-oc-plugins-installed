@@ -1,0 +1,40 @@
+# Backstage override configuration for your local development environment
+
+auth:
+  environment: development
+  providers:
+    openchoreo-auth:
+      development:
+        clientId: openchoreo-backstage-client
+        clientSecret: backstage-portal-secret
+        authorizationUrl: http://thunder.openchoreo.localhost:8080/oauth2/authorize
+        tokenUrl: http://thunder.openchoreo.localhost:8080/oauth2/token
+        scope: 'openid profile email'
+    guest:
+      dangerouslyAllowOutsideDevelopment: true
+
+openchoreo:
+  baseUrl: http://api.openchoreo.localhost:8080/api/v1
+
+  auth:
+    clientId: openchoreo-backstage-client
+    clientSecret: backstage-portal-secret
+    tokenUrl: http://thunder.openchoreo.localhost:8080/oauth2/token
+
+  features:
+    auth:
+      enabled: true
+    authz:
+      enabled: true
+
+  defaultOwner: openchoreo-users
+  schedule:
+    frequency: 30
+    timeout: 120
+
+permission:
+  enabled: true
+
+catalog:
+  rules:
+    - allow: [Component, System, Domain, API, Resource, Location, Group, User]
